@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open source: Blair DuCray-Oppat</title>
+<meta name="description" content="Blair DuCray-Oppat, AIGP. Privacy, AI governance, master data management, data governance and IT project management.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<nav class="site-nav" aria-label="Site"><ul><li><a href="../">Home</a></li><li><a href="../blarai/">BlarAI</a></li><li><a href="../open-source/" aria-current="page">Open source</a></li><li><a href="../career/">Career</a></li></ul></nav>
+<main id="main">
+<h1 id="open-source">Open source</h1>
+<p>I contribute to the tools I depend on: OpenVINO, OpenVINO GenAI, the NPU compiler, Optimum Intel and Anthropic's sandbox-runtime. Most of it is testing and measurement on the hardware in front of me, an Intel Lunar Lake laptop with an Arc 140V GPU and an NPU. The work started in March 2026.</p>
+<p>I own the architecture, the acceptance criteria and the risk decisions; AI agents write all of the code. When the fix goes upstream, the pull request says it was drafted with AI assistance and that I approved it. <a href="../blarai/#how-i-build">How I build</a>.</p>
+<h2 id="merged-upstream">Merged upstream</h2>
+<p>Two fixes of mine are merged upstream: <a href="https://github.com/openvinotoolkit/openvino.genai/pull/4082">one in OpenVINO GenAI</a>, for a structured-output crash, and <a href="https://github.com/openvinotoolkit/openvino/pull/38545">one in OpenVINO's GPU plugin</a>, for a buffer freed too early in mixture-of-experts offload.</p>
+<ul>
+<li>OpenVINO GenAI: an xgrammar structured-output crash under speculative decoding.</li>
+<li>OpenVINO: a GPU mixture-of-experts offload buffer that was freed while kernels still read it.</li>
+</ul>
+<h2 id="open-work">Open work</h2>
+<p>The open work is on GPU mixture-of-experts offload, NPU quantization and speculative decoding, and the full list is on GitHub: <a href="https://github.com/search?q=author%3Ablairducrayoppat&amp;type=pullrequests">pull requests</a>, <a href="https://github.com/search?q=author%3Ablairducrayoppat&amp;type=issues">issues</a>.</p>
+<p>On sandbox-runtime, an open pull request changes how the Windows backend reports the status of its network filters, with the measurements behind the change.</p>
+<h2 id="on-other-people-s-work">On other people's work</h2>
+<p>When someone reports a bug they cannot pin down, I reproduce it here and post what I see. When a pull request needs a test run on this silicon, I run it. I have added unit tests and a refactor to another contributor's pull request. On OpenVINO Model Server my part is a reproducer and comments on other people's threads.</p>
+<h2 id="what-did-not-land">What did not land</h2>
+<p>Some work was closed unmerged or declined, and some I withdrew myself when my analysis was wrong. It stays on the record.</p>
+<h2 id="datasets">Datasets</h2>
+<p>Two CC-BY-4.0 datasets on <a href="https://huggingface.co/blairducrayoppat">Hugging Face</a> cover local inference on this laptop. They include a GPU mixture-of-experts offload study and a negative result: an NPU draft model slowed a GPU target below GPU-only speed.</p>
+<h2 id="windows-containment-measurements">Windows containment measurements</h2>
+<p>BlarAI's coding agent writes and tests code with nobody typing, so what it can reach matters more than what it is told. The containment measurements are in <a href="https://github.com/blairducrayoppat/windows-containment-evidence">windows-containment-evidence</a>, one dated folder per result, each with its raw samples, a list of what was not tested and the scripts that produced it, or a note naming any script that is not published. They are evidence from one machine, not a control and not a product claim. IPv6, UDP and DNS were not tested. In BlarAI the account is built and the switch is still off; I have not yet turned it on. <a href="../blarai/#containing-the-coding-agent">The measurements and their limits</a>, on the BlarAI page.</p>
+<h2 id="how-measurements-are-posted">How measurements are posted</h2>
+<p>Measurements are posted with their limits and a control.</p>
+</main>
+<footer class="site-foot"><ul><li><a href="mailto:mr.blair.do@gmail.com">mr.blair.do@gmail.com</a></li><li><a href="https://www.linkedin.com/in/blair-do">LinkedIn</a></li><li><a href="https://github.com/blairducrayoppat">GitHub</a></li><li><a href="https://huggingface.co/blairducrayoppat">Hugging Face</a></li></ul></footer>
+</body>
+</html>

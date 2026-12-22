@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blair DuCray-Oppat, AIGP: Privacy, AI governance, master data management, data governance and IT project management.</title>
+<meta name="description" content="Blair DuCray-Oppat, AIGP. Privacy, AI governance, master data management, data governance and IT project management.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<nav class="site-nav" aria-label="Site"><ul><li><a href="" aria-current="page">Home</a></li><li><a href="blarai/">BlarAI</a></li><li><a href="open-source/">Open source</a></li><li><a href="career/">Career</a></li></ul></nav>
+<main id="main">
+<div class="intro">
+<div>
+<h1>Blair DuCray-Oppat, AIGP</h1>
+<p class="lane">Privacy, AI governance, master data management, data governance and IT project management.</p>
+<p>I spent years in data privacy, finishing as Manager of Data Privacy and Data Governance at a public company. A lot of that time went to two questions, asked on behalf of people who would never see the systems that held their data: what can reach it, and what did it do once it got there. What I build now is for those same people: AI they can use that is trustworthy, safe, private, local, sustainable, free, and accessible to everyone, and I think the two questions are how you get there.</p>
+<p>Medifast, December 2018 to December 2023: hired to build data governance and master data management from scratch, finishing as Manager, Data Privacy &amp; Data Governance. Since November 2025: BlarAI, a local, security-first AI system.</p>
+<p class="facts">Livonia, Michigan. Open to remote and relocation.</p>
+</div>
+<img class="portrait" src="assets/media/portrait.jpg" width="720" height="720" alt="Blair DuCray-Oppat">
+</div>
+<ul class="links ">
+<li><a href="mailto:mr.blair.do@gmail.com">mr.blair.do@gmail.com</a></li>
+<li><a href="https://www.linkedin.com/in/blair-do">LinkedIn</a></li>
+<li><a href="https://github.com/blairducrayoppat">GitHub</a></li>
+<li><a href="https://huggingface.co/blairducrayoppat">Hugging Face</a></li>
+</ul>
+<ul class="links primary">
+<li><a href="https://www.credential.net/ea53056b-8d57-4d6e-88e7-4f0986ca87b7">Verify the AIGP credential</a></li>
+<li><a href="#evidence">Merged fixes and public measurements</a></li>
+<li><a href="assets/docs/blarai-lessons-deck-core-path.pdf">The lessons deck</a></li>
+</ul>
+<p class="section-nav"><a href="#current-work">Current work</a> · <a href="#evidence">Evidence</a> · <a href="#privacy-and-data-governance-career">Career summary</a> · <a href="#timeline">Timeline</a></p>
+<h2 id="current-work">Current work</h2>
+<p>Since November 2025 I've been building in my home lab. I believe the laptop already in your bag can run useful AI privately, and that an AI agent acting on any machine should answer to controls you can check.</p>
+<h3 id="blarai">BlarAI</h3>
+<p>BlarAI is a local, security-first AI system on one Windows laptop. It runs with no cloud, no telemetry, and zero external network dependency by default. It is a personal research project. The public snapshot of the code is <a href="https://github.com/blairducrayoppat/blarai-public">blarai-public</a>.</p>
+<p>I own the architecture, the acceptance criteria and the risk decisions; AI agents write all of the code.</p>
+<ul>
+<li><strong>Deterministic checks.</strong> In BlarAI's assistant, every tool call and fetch a model initiates is reduced to a canonical action and checked against deterministic rules.
+<figure class="diagram">
+<svg viewBox="0 0 480 372" role="img" aria-labelledby="dg-t dg-d">
+<title id="dg-t">The path of a tool call in BlarAI's assistant</title>
+<desc id="dg-d">The model proposes a tool call. It is reduced to a canonical action. Deterministic rules check it. A denied call stops there and the tool does not run. An allowed call runs.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="arrowhead" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+<g class="node" style="--d:0s"><rect x="50" y="4" width="380" height="52"/><text x="240" y="36" text-anchor="middle">The model proposes a tool call</text></g>
+<path class="arrow" d="M240 56 V88" marker-end="url(#ah)"/>
+<g class="node" style="--d:1.5s"><rect x="50" y="90" width="380" height="52"/><text x="240" y="122" text-anchor="middle">Reduced to a canonical action</text></g>
+<path class="arrow" d="M240 142 V174" marker-end="url(#ah)"/>
+<g class="node" style="--d:3s"><rect x="50" y="176" width="380" height="52"/><text x="240" y="208" text-anchor="middle">Checked against deterministic rules</text></g>
+<path class="arrow" d="M150 228 V276" marker-end="url(#ah)"/>
+<path class="arrow" d="M330 228 V276" marker-end="url(#ah)"/>
+<g class="node deny" style="--d:4.5s"><rect x="10" y="278" width="220" height="86"/><text x="120" y="316" text-anchor="middle">Denied: it stops here</text><text x="120" y="342" text-anchor="middle">The tool does not run</text></g>
+<g class="node ok" style="--d:6s"><rect x="250" y="278" width="220" height="86"/><text x="360" y="326" text-anchor="middle">Allowed: the tool runs</text></g>
+</svg>
+<figcaption>The path of a tool call in BlarAI's assistant: proposed by the model, reduced to a canonical action, checked against deterministic rules. A denial stops it there. No model is asked at this step.</figcaption>
+</figure></li>
+<li><strong>Tested off.</strong> The standing rule is that a security control ships with a test that it blocks and a test that the probe fails when the control is off, so "secure" can be told apart from "the test can't reach it."
+<figure>
+<video controls muted preload="none" playsinline poster="assets/media/control-tested-off-poster.png" aria-describedby="m3-cap" aria-label="Terminal recording: with the screen on, a send is marked BLOCKED and the guard tripped; with the screen off, the same send is marked DELIVERED.">
+<source src="assets/media/control-tested-off-2026-11-18.mp4" type="video/mp4">
+</video>
+<figcaption id="m3-cap">One control, shown working and shown switched off. The same made-up piece of personal data, an identity number, is sent twice. With the outbound screen on, the send is blocked and the guard fails closed. With the screen off, the same bytes get through. This is control effectiveness testing, and a standing rule of the project: a control ships with a test that blocks when it is on and a probe that fails when it is off, so "secure" can be told apart from "the test cannot reach it". Recorded 18 November 2026. Command: <code>python -m tools.demos.control_tested_off</code></figcaption>
+</figure></li>
+</ul>
+<p>The standing test gate runs 14,000+ tests at zero failures. The record behind it holds a numbered series of architecture decision records, operator runbooks, 560+ dated build-journal entries and 330+ numbered lessons, with failures, walked-back measurements and rejected designs left in.</p>
+<h3 id="governance">Governance</h3>
+<p>I hold the IAPP's AIGP (AI Governance Professional) certification. I studied for it from my own incident log: 126 engineering failures from building BlarAI, mapped to the NIST AI Risk Management Framework, ISO/IEC 42001, the OECD AI Principles and EU AI Act concepts. That is a mapping, not a certification of the system. Issued July 2026, active through 31 July 2028. <a href="https://www.credential.net/ea53056b-8d57-4d6e-88e7-4f0986ca87b7">Verify it</a>.</p>
+<h3 id="the-governator">The Governator</h3>
+<p>A second project, started in September 2026, and still being worked out. Its subject is runtime action governance for AI agents on Windows PCs. Its <a href="https://github.com/blairducrayoppat/blarai-public/blob/d7271b7332ae61159cf3b8ee9df7568535129d9a/docs/adrs/ADR-049-Governator-Venture-Reopened.md">decision record</a> lives in BlarAI's repository. The code is not public or licensed yet; I intend to open-source it.</p>
+<h2 id="evidence">Evidence</h2>
+<h3 id="open-source">Open source</h3>
+<p>I contribute to the tools I depend on: OpenVINO, OpenVINO GenAI, the NPU compiler, Optimum Intel and Anthropic's sandbox-runtime. Most of it is testing and measurement on the hardware in front of me, an Intel Lunar Lake laptop with an Arc 140V GPU and an NPU. When someone reports a bug they cannot pin down, I reproduce it here and post what I see. When a pull request needs a test run on this silicon, I run it. Two fixes of mine are merged upstream: <a href="https://github.com/openvinotoolkit/openvino.genai/pull/4082">one in OpenVINO GenAI</a>, for a structured-output crash, and <a href="https://github.com/openvinotoolkit/openvino/pull/38545">one in OpenVINO's GPU plugin</a>, for a buffer freed too early in mixture-of-experts offload. The open work is on GPU mixture-of-experts offload, NPU quantization and speculative decoding, and the full list is on GitHub: <a href="https://github.com/search?q=author%3Ablairducrayoppat&amp;type=pullrequests">pull requests</a>, <a href="https://github.com/search?q=author%3Ablairducrayoppat&amp;type=issues">issues</a>.</p>
+<p>Some work was closed unmerged or declined, and some I withdrew myself when my analysis was wrong. It stays on the record.</p>
+<p>Two CC-BY-4.0 datasets on <a href="https://huggingface.co/blairducrayoppat">Hugging Face</a> cover local inference on this laptop.</p>
+<p>BlarAI's coding agent writes and tests code with nobody typing, so what it can reach matters more than what it is told. The containment measurements are in <a href="https://github.com/blairducrayoppat/windows-containment-evidence">windows-containment-evidence</a>, one dated folder per result, each with its raw samples, a list of what was not tested and the scripts that produced it, or a note naming any script that is not published. They are evidence from one machine, not a control and not a product claim.</p>
+<h2 id="privacy-and-data-governance-career">Privacy and data governance career</h2>
+<p>Medifast, a publicly traded health and nutrition company, grew from $501M in revenue in FY2018 to a $1.6B peak in FY2022. I was hired to build data governance and master data management from scratch. The work grew into standing Data Governance and Privacy program offices. The function was two people: a Director and me.</p>
+<ul>
+<li><strong>Master data.</strong> Master data management keeps one agreed record of each customer, product and supplier across a company's systems. I partnered in designing, developing, testing and leading deployment of Reltio, the company's master data management system. The customer, product and supplier domains were mastered and de-duplicated into a single source of truth. I defined the match, merge and survivorship rules, and the demand-forecasting models were trained on the mastered data, about 2021.</li>
+<li><strong>Privacy rights.</strong> I designed the company's Data Subject Request product, a custom internal build. A Data Subject Request is a person's legal request to see or delete the data a company holds on them. The product gave the company its first capability to satisfy CCPA rights to access and deletion, with data portability built before it was required. Requests were fulfilled within statutory timelines. I moved routine fulfillment of those requests from engineering consultants to a customer-support operations group, a 50% consultant cost reduction. I resolved food-safety recall retention against consumer deletion rights by determining which records the retention obligation reached and building that distinction into the production data model.</li>
+<li><strong>The privacy platform.</strong> I led the OneTrust implementation as project technical lead, end to end, and was then its technical administrator across five modules: Cookie Consent, Data Discovery, Data Mapping Automation, PIA &amp; DPIA Automation, and Third-Party Risk Management.</li>
+<li><strong>New markets.</strong> I led the privacy program's expansion into Hong Kong and Singapore, with market-specific privacy policies and legal requirements translated into technical controls for storing government-issued identity documents.</li>
+</ul>
+<p>We built the program to GDPR standards. Medifast was not in the EU market, so this is not EU regulatory experience.</p>
+<p>The full record, and how the work was delivered, is on <a href="career/">the Career page</a>.</p>
+<h2 id="timeline">Timeline</h2>
+<ul class="timeline">
+<li><span class="date">November 2025 to present.</span> BlarAI, independent research.</li>
+<li><span class="date">2024 to November 2025.</span> Career break: family caregiving and travel.</li>
+<li><span class="date">December 2018 to December 2023.</span> Medifast, Inc. Data Governance &amp; Master Data Management Analyst, then Senior Data Governance &amp; Master Data Management Analyst, finishing as Manager, Data Privacy &amp; Data Governance. The role was eliminated in a reduction in force.</li>
+<li><span class="date">October 2014 to November 2018.</span> Penguin Random House, finishing as Coordinator, Data Management Services.</li>
+<li><span class="date">January 2012 to October 2014.</span> Education and training: A.A., General Studies, Carroll Community College (May 2014); CAPM certification, issued by the Project Management Institute (2012; expired 2017).</li>
+<li><span class="date">April 2010 to December 2011.</span> Atlantic Coast Media Group. Business Reporting Analyst, then Team Lead, Business Reporting Analysts.</li>
+</ul>
+</main>
+<footer class="site-foot"><ul><li><a href="mailto:mr.blair.do@gmail.com">mr.blair.do@gmail.com</a></li><li><a href="https://www.linkedin.com/in/blair-do">LinkedIn</a></li><li><a href="https://github.com/blairducrayoppat">GitHub</a></li><li><a href="https://huggingface.co/blairducrayoppat">Hugging Face</a></li></ul></footer>
+</body>
+</html>
